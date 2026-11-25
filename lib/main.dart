@@ -1,0 +1,34 @@
+import 'package:appbd/controller/eletronico_controller.dart';
+import 'package:appbd/dao/eletronico_dao_postgres.dart';
+
+import 'package:appbd/pages/eletronicos_page.dart';
+import 'package:flutter/material.dart';
+
+import 'package:provider/provider.dart';
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => EletronicoController(EletronicoDaoPostgres()),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Flutter Demo',
+        theme: ThemeData(
+         
+          colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        ),
+        home: const EletronicosPagina(),
+      ),
+    );
+  }
+}
+

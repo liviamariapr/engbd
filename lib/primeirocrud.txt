@@ -1,0 +1,128 @@
+import 'package:appbd/database.dart';
+import 'package:appbd/models/eletronico.dart';
+import 'package:flutter/material.dart';
+import 'package:postgres/postgres.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+       
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
+
+ 
+  final String title;
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  int _counter = 0;
+
+  void _incrementCounter() {
+    setState(() {
+     
+      _counter++;
+    });
+  }
+  
+  void buscarUsuarios() async {
+  final conn = await Database.connection;
+  final result = await conn.execute('SELECT * FROM usuarios;');
+  print(result);
+}
+
+void adicionarUsuario() async{
+  final conn = await Database.connection;
+   await conn.execute('''INSERT INTO usuarios ( nome) VALUES ('Kaique');''');
+  print('Adicionado com sucesso!');
+} 
+Future<void> adicionarUsuario2 (String nome) async{
+  final conn = await Database.connection;
+  await conn.execute(
+    Sql.named('INSERT INTO usuarios (nome) VALUES (@nome);'),
+      parameters: {'nome':nome}
+  );
+  print('Arraso!');
+}
+Future<void> atualizarNome (String nomeAntigo,String novoNome) async{
+  final conn= await Database.connection;
+  await conn.execute(
+    Sql.named('UPDATE usuarios SET nome= @novoNome WHERE nome =@nomeAntigo;'),
+    parameters:{
+      'novoNome': novoNome,
+      'nomeAntigo': nomeAntigo,
+    }
+  );
+
+}
+
+Future<void> removerUsuarioPorNome (String nome) async{
+  final conn =await Database.connection;
+  await conn.execute(
+    Sql.named('DELETE FROM usuarios WHERE nome = @nome'),
+    parameters:{'nome':nome}
+  );
+  print('Usuario removido');
+}
+
+
+  @override
+  Widget build(BuildContext context) {
+    
+    return Scaffold(
+      appBar: AppBar(
+       
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+       
+        title: Text(widget.title),
+      ),
+      body: Center(
+        
+        child: Column(
+         
+          mainAxisAlignment: .center,
+          children: [
+            const Text('Testando conexão com o banco de dados'),
+               Row(
+        children: [
+         FloatingActionButton(
+            onPressed:(){ },
+            tooltip: 'Increment',
+            child: const Icon(Icons.search),
+      ),
+        IconButton(onPressed: (){adicionarUsuario2('Lara');}
+        , icon: Icon(Icons.add)),
+        IconButton(onPressed: (){removerUsuarioPorNome('Livia');}
+        , icon: Icon(Icons.remove)),
+IconButton(onPressed: (){atualizarNome('Ana','Livia');}
+        , icon: Icon(Icons.edit)),
+
+
+        ],
+      )
+          ],
+        ),
+      ),
+     
+      
+    );
+  }
+}
