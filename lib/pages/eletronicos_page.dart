@@ -1,4 +1,5 @@
 import 'package:appbd/controller/eletronico_controller.dart';
+import 'package:appbd/utils/rotas.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -28,6 +29,7 @@ class _EletronicosPaginaState extends State<EletronicosPagina> {
 
     return Scaffold(
       appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
         title: const Text(
           'Meus Eletrônicos',
           textAlign: TextAlign.center,
@@ -39,7 +41,9 @@ class _EletronicosPaginaState extends State<EletronicosPagina> {
         actions: [
           IconButton(
             onPressed: () {
-              // Futura ação para adicionar novo eletrônico
+              Navigator.of(context).pushNamed(
+                Rotas.FORMS_ELETRONICO,
+              );
             },
             icon: const Icon(
               Icons.add,
