@@ -2,6 +2,9 @@ import 'package:appbd/controller/eletronico_controller.dart';
 import 'package:appbd/dao/eletronico_dao_postgres.dart';
 
 import 'package:appbd/pages/eletronicos_page.dart';
+import 'package:appbd/pages/forms_eletronico.dart';
+import 'package:appbd/pages/inicio_page.dart';
+import 'package:appbd/utils/rotas.dart';
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
@@ -21,12 +24,16 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'Flutter Demo',
+        title: 'Ecotrack',
         theme: ThemeData(
          
           colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: const EletronicosPagina(),
+        home: const TelaInicial(),
+        routes:{
+          Rotas.MEUS_ELETRONICOS:(context)=>const EletronicosPagina(),
+          Rotas.FORMS_ELETRONICO:(context)=>const FormularioEletronico(),
+        }
       ),
     );
   }
