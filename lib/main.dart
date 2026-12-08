@@ -4,6 +4,7 @@ import 'package:appbd/dao/eletronico_dao_postgres.dart';
 import 'package:appbd/pages/eletronicos_page.dart';
 import 'package:appbd/pages/forms_eletronico.dart';
 import 'package:appbd/pages/inicio_page.dart';
+import 'package:appbd/pages/meus_gastos_page.dart';
 import 'package:appbd/utils/rotas.dart';
 import 'package:flutter/material.dart';
 
@@ -33,6 +34,7 @@ class MyApp extends StatelessWidget {
         routes:{
           Rotas.MEUS_ELETRONICOS:(context)=>const EletronicosPagina(),
           Rotas.FORMS_ELETRONICO:(context)=>const FormularioEletronico(),
+          Rotas.MEUS_GASTOS:(context)=>const MeusGastosPage(),
         }
       ),
     );

@@ -12,12 +12,19 @@ class EletronicoDaoPostgres implements EletronicoDAO {
   }
 
 Future<void> adicionarEletronico(Eletronico eletronico) async {
-  final conn =await Database.connection;
-  await conn.execute(Sql.named(
-    'INSERT INTO Eletronico (nome,marca,consumo,tempo_uso) VALUES (@nome,@marca,@consumo,@tempoUso);'),
-    parameters: eletronico.toMap()
+  final conn = await Database.connection;
+  await conn.execute(
+    Sql.named(
+      'INSERT INTO Eletronico (nome, marca, consumo, tempo_uso) '
+      'VALUES (@nome, @marca, @consumo, @tempoUso);',
+    ),
+    parameters: {
+      'nome': eletronico.nome,
+      'marca': eletronico.marca,
+      'consumo': eletronico.consumo,
+      'tempoUso': eletronico.tempoUso,
+    },
   );
-
 }
 
 Future<void> deletarEletronico(Eletronico eletronico) async{
@@ -42,6 +49,22 @@ Future<Eletronico?> getEletronicoPorId(int id) async {
   return Eletronico.fromMap(results.first.toColumnMap());
 }
 
- 
+ Future<void> atualizarEletronico(Eletronico eletronico) async {
+  final conn = await Database.connection;
+  await conn.execute(
+    Sql.named(
+      'UPDATE Eletronico '
+      'SET nome = @nome, marca = @marca, consumo = @consumo, tempo_uso = @tempoUso '
+      'WHERE id = @id;',
+    ),
+    parameters: {
+      'id': eletronico.id,
+      'nome': eletronico.nome,
+      'marca': eletronico.marca,
+      'consumo': eletronico.consumo,
+      'tempoUso': eletronico.tempoUso,
+    },
+  );
+}
   }
 

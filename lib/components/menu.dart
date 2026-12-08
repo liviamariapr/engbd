@@ -30,6 +30,17 @@ class MenuComponente extends StatelessWidget {
               Navigator.of(context).pushReplacementNamed(
                 Rotas.MEUS_ELETRONICOS,);
             }
+                      ),
+          
+          Divider(),
+          ListTile(
+            leading: Icon(Icons.attach_money),
+            title: Text('Meus Gastos'),
+            onTap: ()
+            {
+              Navigator.of(context).pop(); // Fecha o Drawer primeiro
+    Navigator.of(context).pushNamed(Rotas.MEUS_GASTOS); // Empilha a nova tela (gera botão voltar)
+            }
                       )
 
 

@@ -1,4 +1,5 @@
 import 'package:appbd/components/menu.dart';
+import 'package:appbd/pages/meus_gastos_page.dart';
 import 'package:appbd/utils/rotas.dart';
 import 'package:appbd/utils/routes_images.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,9 @@ class TelaInicial extends StatelessWidget {
                 const SizedBox(width: 20),
                 ElevatedButton(
                   onPressed: () {
-                    // Ação para o botão "Ir para meus gastos"
+                   Navigator.of(context).push(
+  MaterialPageRoute(builder: (context) => const MeusGastosPage()),
+);
                   },
                   child: const Text('Meus Gastos'),
                 ),

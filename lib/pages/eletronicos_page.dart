@@ -1,4 +1,5 @@
 import 'package:appbd/controller/eletronico_controller.dart';
+import 'package:appbd/pages/forms_eletronico.dart';
 import 'package:appbd/utils/rotas.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -75,13 +76,47 @@ class _EletronicosPaginaState extends State<EletronicosPagina> {
                           subtitle: Text(
                             'Marca: ${eletronico.marca} • Uso: ${eletronico.tempoUso}h/dia',
                           ),
-                          trailing: Text(
-                            '${eletronico.consumo} kWh',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Color.fromARGB(255, 5, 130, 192),
-                            ),
-                          ),
+                          trailing: Row(
+  mainAxisSize: MainAxisSize.min, // <-- Essencial para não estourar a largura (ex: no trailing do ListTile)
+  children: [
+    IconButton(
+      icon: const Icon(Icons.edit, color: Colors.blue),
+      onPressed: () {
+        Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => FormularioEletronico(eletronico: eletronico),
+      ),
+    );
+      },
+    ),
+    IconButton(
+      icon: const Icon(Icons.delete, color: Colors.red),
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Confirmar exclusão'),
+            content: Text('Tem certeza que deseja excluir ${eletronico.nome}?'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () async {
+                  Navigator.of(ctx).pop(); // Fecha o dialog
+                  await controller.excluir(eletronico); // Exclui no banco
+                },
+                style: TextButton.styleFrom(foregroundColor: Colors.red),
+                child: const Text('Excluir'),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  ],
+),
                         ),
                         const Divider(),
                       ],
