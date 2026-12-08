@@ -6,7 +6,7 @@ class Eletronico with ChangeNotifier {
   final String marca;
   final double consumo;
   final double tempoUso;
-  
+  final int usuarioId;
 
   Eletronico({ 
     this.id,
@@ -14,7 +14,7 @@ class Eletronico with ChangeNotifier {
     required this.marca,
     required this.consumo,
     required this.tempoUso,
-    
+    required this.usuarioId,
   });
 
   factory Eletronico.fromMap(Map<String,dynamic> map){
@@ -24,6 +24,7 @@ class Eletronico with ChangeNotifier {
       marca: map['marca'] as String,
       consumo: double.parse(map['consumo'].toString()),
       tempoUso: double.parse(map['tempo_uso'].toString()),
+      usuarioId: map['usuario_id'] as int,
     );
   }
   Map<String,dynamic> toMap(){
@@ -32,7 +33,8 @@ class Eletronico with ChangeNotifier {
       'nome': nome,
       'marca':marca,
       'consumo':consumo,
-      'tempo_uso':tempoUso
+      'tempo_uso':tempoUso,
+      'usuario_id': usuarioId,
     };
   }
 }

@@ -3,12 +3,16 @@ import 'package:appbd/dao/eletronico_dao.dart';
 import 'package:appbd/models/eletronico.dart';
 
 class EletronicoController extends ChangeNotifier {
-  // 1. Recebe o contrato (onde você vai encaixar o EletronicoDAOPostgres)
   final EletronicoDAO _dao;
+  int? _usuarioIdAtual;
 
   EletronicoController(this._dao);
 
-// Tarifa padrão em R$/kWh (pode ser alterada na tela Meus Gastos)
+  // Estado da tela
+  List<Eletronico> eletronicos = [];
+  bool carregando = false;
+
+  // Tarifa padrão em R$/kWh (pode ser alterada na tela Meus Gastos)
   double tarifaKwh = 0.85;
 
   void atualizarTarifa(double novaTarifa) {
@@ -33,34 +37,44 @@ class EletronicoController extends ChangeNotifier {
   double get totalKwhMes => totalKwhDia * 30;
 
   double get totalReaisMes => totalKwhMes * tarifaKwh;
-  // 2. Estado que a tela vai ler
-  List<Eletronico> eletronicos = [];
-  bool carregando = false;
 
-  // 3. Métodos que a tela vai chamar
-  Future<void> buscarEletronicos() async {
+  // Métodos CRUD vinculados ao usuário logado
+  Future<void> buscarEletronicos(int usuarioId) async {
+    _usuarioIdAtual = usuarioId;
     carregando = true;
-    
+    notifyListeners();
 
-    // Entra em contato com o EletronicoDAOPostgres
-    eletronicos = await _dao.getTodosEletronicios();
+    eletronicos = await _dao.getTodosEletronicios(usuarioId);
 
     carregando = false;
-    notifyListeners(); // Avisa a tela: "Terminei, pode desenhar a lista"
+    notifyListeners();
   }
 
   Future<void> salvarNovo(Eletronico novo) async {
-    await _dao.adicionarEletronico(novo); // Manda pro Postgres
-    await buscarEletronicos(); // Atualiza a lista na tela automaticamente
-  }
-
-  Future<void> excluir(Eletronico item) async {
-    await _dao.deletarEletronico(item); // Apaga no Postgres
-    await buscarEletronicos(); // Atualiza a lista na tela automaticamente
+    await _dao.adicionarEletronico(novo);
+    if (_usuarioIdAtual != null) {
+      await buscarEletronicos(_usuarioIdAtual!);
+    }
   }
 
   Future<void> atualizar(Eletronico item) async {
-  await _dao.atualizarEletronico(item); // Atualiza no Postgres
-  await buscarEletronicos(); // Recarrega a lista na tela
-}
+    await _dao.atualizarEletronico(item);
+    if (_usuarioIdAtual != null) {
+      await buscarEletronicos(_usuarioIdAtual!);
+    }
+  }
+
+  Future<void> excluir(Eletronico item) async {
+    await _dao.deletarEletronico(item);
+    if (_usuarioIdAtual != null) {
+      await buscarEletronicos(_usuarioIdAtual!);
+    }
+  }
+
+  // Limpa a lista quando o usuário fizer logout
+  void limparDados() {
+    eletronicos = [];
+    _usuarioIdAtual = null;
+    notifyListeners();
+  }
 }

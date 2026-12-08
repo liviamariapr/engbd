@@ -1,4 +1,5 @@
 import 'package:appbd/controller/eletronico_controller.dart';
+import 'package:appbd/controller/usuario_controller.dart';
 import 'package:appbd/pages/forms_eletronico.dart';
 import 'package:appbd/utils/rotas.dart';
 import 'package:flutter/material.dart';
@@ -12,17 +13,23 @@ class EletronicosPagina extends StatefulWidget {
 }
 
 class _EletronicosPaginaState extends State<EletronicosPagina> {
-  @override
+  
+@override
   void initState() {
     super.initState();
-    // Busca os eletrônicos no PostgreSQL uma única vez ao abrir a tela
     Future.microtask(() {
       if (mounted) {
-        Provider.of<EletronicoController>(context, listen: false).buscarEletronicos();
+        final usuarioId = Provider.of<UsuarioController>(context, listen: false)
+            .usuarioLogado
+            ?.id;
+
+        if (usuarioId != null) {
+          Provider.of<EletronicoController>(context, listen: false)
+              .buscarEletronicos(usuarioId);
+        }
       }
     });
   }
-
   @override
   Widget build(BuildContext context) {
     final controller = Provider.of<EletronicoController>(context);
