@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Eletronico with ChangeNotifier {
-  final int id;
+  final int? id;
   final String nome;
   final String marca;
   final double consumo;
@@ -9,7 +9,7 @@ class Eletronico with ChangeNotifier {
   
 
   Eletronico({ 
-    required this.id,
+    this.id,
     required this.nome,
     required this.marca,
     required this.consumo,
@@ -19,7 +19,7 @@ class Eletronico with ChangeNotifier {
 
   factory Eletronico.fromMap(Map<String,dynamic> map){
     return Eletronico(
-      id: map['id'] as int,
+      id: map['id'] as int?,
       nome: map['nome'] as String,
       marca: map['marca'] as String,
       consumo: double.parse(map['consumo'].toString()),
@@ -28,7 +28,7 @@ class Eletronico with ChangeNotifier {
   }
   Map<String,dynamic> toMap(){
     return{
-      'id':id,
+      if (id != null) 'id': id,
       'nome': nome,
       'marca':marca,
       'consumo':consumo,
