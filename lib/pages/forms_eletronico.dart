@@ -1,4 +1,5 @@
 import 'package:appbd/controller/eletronico_controller.dart';
+import 'package:appbd/controller/usuario_controller.dart';
 import 'package:appbd/models/eletronico.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -38,15 +39,31 @@ class _FormularioEletronicoState extends State<FormularioEletronico> {
     }
     _formKey.currentState?.save();
 
+    final usuarioLogado =
+        Provider.of<UsuarioController>(context, listen: false).usuarioLogado;
+    final usuarioId = widget.eletronico?.usuarioId ?? usuarioLogado?.id;
+
+    if (usuarioId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Erro: Nenhum usuário autenticado.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     final eletronicoSalvo = Eletronico(
       id: widget.eletronico?.id, // Mantém o ID se for edição, ou null se for novo
       nome: _formData['nome'],
       marca: _formData['marca'],
       consumo: _formData['consumo'],
       tempoUso: _formData['tempoUso'],
+      usuarioId: usuarioId,
     );
 
-    final controller = Provider.of<EletronicoController>(context, listen: false);
+    final controller =
+        Provider.of<EletronicoController>(context, listen: false);
 
     if (_isEditando) {
       await controller.atualizar(eletronicoSalvo);
@@ -116,7 +133,8 @@ class _FormularioEletronicoState extends State<FormularioEletronico> {
                 initialValue: widget.eletronico?.consumo.toString(),
                 focusNode: _consumoFocus,
                 decoration: const InputDecoration(labelText: 'Consumo (kWh)'),
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
                 onSaved: (consumo) => _formData['consumo'] =
                     double.parse((consumo ?? '0').replaceAll(',', '.')),
                 validator: (value) {
@@ -134,7 +152,8 @@ class _FormularioEletronicoState extends State<FormularioEletronico> {
                 focusNode: _tempoUsoFocus,
                 decoration: const InputDecoration(
                     labelText: 'Tempo de Uso (horas/dia)'),
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
                 onSaved: (tempoUso) => _formData['tempoUso'] =
                     double.parse((tempoUso ?? '0').replaceAll(',', '.')),
                 validator: (value) {

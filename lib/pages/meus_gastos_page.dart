@@ -1,5 +1,6 @@
 import 'package:appbd/components/menu.dart';
 import 'package:appbd/controller/eletronico_controller.dart';
+import 'package:appbd/controller/usuario_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -18,9 +19,18 @@ class _MeusGastosPageState extends State<MeusGastosPage> {
     super.initState();
     final controller = Provider.of<EletronicoController>(context, listen: false);
     _tarifaController.text = controller.tarifaKwh.toStringAsFixed(2);
-    if (controller.eletronicos.isEmpty) {
-      controller.buscarEletronicos();
-    }
+
+    Future.microtask(() {
+      if (mounted && controller.eletronicos.isEmpty) {
+        final usuarioId = Provider.of<UsuarioController>(context, listen: false)
+            .usuarioLogado
+            ?.id;
+
+        if (usuarioId != null) {
+          controller.buscarEletronicos(usuarioId);
+        }
+      }
+    });
   }
 
   @override
@@ -43,6 +53,7 @@ class _MeusGastosPageState extends State<MeusGastosPage> {
 
     return Scaffold(
       appBar: AppBar(
+        
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Meus Gastos de Energia',
@@ -50,7 +61,10 @@ class _MeusGastosPageState extends State<MeusGastosPage> {
         ),
         backgroundColor: const Color.fromARGB(255, 5, 130, 192),
       ),
-      body: controller.carregando
+      backgroundColor: const Color.fromARGB(255, 240, 246, 250),
+      body: 
+      
+      controller.carregando
           ? const Center(child: CircularProgressIndicator())
           : Padding(
               padding: const EdgeInsets.all(16.0),
@@ -210,7 +224,7 @@ class _MeusGastosPageState extends State<MeusGastosPage> {
                 ],
               ),
             ),
-            drawer:  MenuComponente(),
+    
     );
   }
 }
