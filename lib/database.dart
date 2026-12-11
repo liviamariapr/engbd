@@ -11,7 +11,7 @@ class Database {
 
     _connection = await Connection.open(
       Endpoint(
-        host: '192.168.1.12',
+        host: '10.38.141.51',
         port: 5433,
         database: 'postgres',
         username: 'postgres',
