@@ -75,7 +75,7 @@ class _CadastroUsuarioPageState extends State<CadastroUsuarioPage> {
         eletronicoController.limparDados();
 
         Navigator.of(context).pushNamedAndRemoveUntil(
-          Rotas.MEUS_ELETRONICOS,
+          Rotas.TELA_INICIAL,
           (route) => false,
         );
       }
